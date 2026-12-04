@@ -1,0 +1,12 @@
+**/bin/
+**/obj/
+**/node_modules/
+**/.next/
+**/build/
+**/.dart_tool/
+**/venv/
+**/__pycache__/
+.env
+.env.*
+!.env.example
+appsettings.Development.json

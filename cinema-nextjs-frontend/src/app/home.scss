@@ -1,0 +1,517 @@
+.cinemax-home {
+  --cinema-red: #ed1c35;
+  --cinema-dark: #252334;
+  --cinema-muted: #777789;
+  --cinema-bg: #f7f8fc;
+
+  overflow: hidden;
+  background: var(--cinema-bg);
+  color: var(--cinema-dark);
+
+  a {
+    text-decoration: none;
+  }
+}
+
+.home-container {
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.home-section {
+  padding: 75px 0;
+}
+
+.home-section__heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 34px;
+
+  h2 {
+    margin: 12px 0 8px;
+    color: #252334;
+    font-size: clamp(27px, 3vw, 36px);
+    font-weight: 900;
+    letter-spacing: -1px;
+  }
+
+  p {
+    margin: 0;
+    color: #858595;
+    font-size: 15px;
+  }
+}
+
+.home-section__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--cinema-red);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.8px;
+}
+
+.home-view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding-bottom: 5px;
+  color: #ed1c35;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: 0.2s ease;
+
+  &:hover {
+    gap: 14px;
+    color: #b90e27;
+  }
+}
+
+/* MOVIE SELECTION */
+
+.home-movies {
+  background: #fff;
+}
+
+.home-movie-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 25px 20px;
+}
+
+.home-movie-item {
+  min-width: 0;
+  transition: transform 0.25s ease;
+
+  &:hover {
+    transform: translateY(-7px);
+  }
+
+  /* Giữ component MovieCard, chỉ làm sáng phần hiển thị */
+  > * {
+    height: 100%;
+  }
+}
+
+.home-movie-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 38px;
+}
+
+.home-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 0 23px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--cinema-red);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  transition: 0.2s ease;
+
+  &:hover {
+    background: #c8102e;
+    color: #fff;
+    transform: translateY(-2px);
+  }
+
+  &--outline {
+    border: 1px solid #ed1c35;
+    background: #fff;
+    color: #ed1c35;
+
+    &:hover {
+      background: #ed1c35;
+      color: #fff;
+    }
+  }
+}
+
+.home-alert,
+.home-empty {
+  padding: 45px 20px;
+  border: 1px solid #ececf3;
+  border-radius: 18px;
+  background: #fff;
+  text-align: center;
+}
+
+.home-alert {
+  color: #b45309;
+
+  p {
+    font-weight: 700;
+  }
+
+  span {
+    color: #858595;
+    font-size: 14px;
+  }
+}
+
+.home-empty {
+  color: #858595;
+
+  svg {
+    margin-bottom: 15px;
+    color: var(--cinema-red);
+  }
+
+  h3 {
+    color: #252334;
+    font-size: 21px;
+    font-weight: 800;
+  }
+
+  p {
+    margin-bottom: 22px;
+  }
+}
+
+/* EVENT */
+.home-events {
+  padding: 45px 0;
+  background: #fffdf2;
+}
+
+.home-event-grid {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+
+  justify-content: center;
+  align-items: center;
+}
+
+.home-event-card {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.home-event-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #f0f0f0;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    transition: transform 0.3s ease;
+  }
+
+  &:hover img {
+    transform: scale(1.03);
+  }
+}
+.home-container {
+  width: min(1100px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+/* CALL TO ACTION */
+
+.home-cta {
+  padding: 48px 0;
+  background: linear-gradient(110deg, #ed1c35, #ff5b66 55%, #ff8b61);
+  color: #fff;
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+  }
+
+  span {
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    opacity: 0.85;
+  }
+
+  h2 {
+    margin: 10px 0;
+    font-size: clamp(23px, 3vw, 32px);
+    font-weight: 900;
+  }
+
+  p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 14px;
+  }
+
+  &__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 49px;
+    padding: 0 23px;
+    border-radius: 12px;
+    background: #fff;
+    color: #ed1c35;
+    font-size: 14px;
+    font-weight: 900;
+    white-space: nowrap;
+    transition: 0.2s ease;
+
+    &:hover {
+      background: #292638;
+      color: #fff;
+      transform: translateY(-3px);
+    }
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 992px) {
+  .home-event-grid {
+    max-width: 750px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-event-grid {
+    max-width: 400px;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-container {
+    width: calc(100% - 30px);
+  }
+
+  .home-section {
+    padding: 48px 0;
+  }
+
+  .home-section__heading {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: 25px;
+  }
+
+  .home-movie-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 12px;
+  }
+
+  .home-event-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-cta__inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* KHU VỰC NỘI DUNG CĂN GIỮA */
+.home-container {
+  width: min(1200px, calc(100% - 10cm));
+  margin-inline: auto;
+}
+
+/* BANNER CHỈ HIỂN THỊ ẢNH */
+.home-banner {
+  padding: 20px 0;
+  background: #fffdf2;
+
+  &__slide {
+    width: 100%;
+    max-width: 1440px;
+    height: 440px;
+    margin: auto;
+    border-radius: 0;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    animation: bannerFade 0.8s ease;
+  }
+
+  &__overlay,
+  &__content,
+  &__arrow,
+  &__pagination,
+  &__counter {
+    display: none !important;
+  }
+}
+
+@keyframes bannerFade {
+  from {
+    opacity: 0.5;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* TIÊU ĐỀ MOVIE SELECTION VÀ EVENT */
+.home-section {
+  padding: 35px 0;
+  background: #fffdf2;
+}
+
+.home-section__heading--center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 35px;
+
+  h2 {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    margin: 0;
+    color: #252525;
+    font-family: Georgia, serif;
+    font-size: 38px;
+    font-weight: 900;
+    text-align: center;
+    letter-spacing: 2px;
+    white-space: nowrap;
+
+    &::before,
+    &::after {
+      content: "";
+      flex: 1;
+      height: 2px;
+      border-top: 2px solid #333;
+      border-bottom: 1px solid #333;
+    }
+  }
+}
+
+/* MOVIE: CHỈ HIỂN THỊ POSTER */
+.home-movie-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.home-movie-image {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 2 / 3;
+  background: #eee;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+  }
+
+  &:hover img {
+    transform: scale(1.04);
+  }
+}
+
+/* EVENT: CHỈ HIỂN THỊ ẢNH */
+.home-events {
+  background: #fffdf2;
+}
+
+.home-event-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.home-event-image {
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+  }
+
+  &:hover img {
+    transform: scale(1.04);
+  }
+}
+
+/* ẨN CÁC NÚT VÀ NỘI DUNG CŨ */
+.home-view-all,
+.home-movie-more,
+.home-event-card__category,
+.home-event-card__content,
+.home-cta {
+  display: none !important;
+}
+
+/* TABLET */
+@media (max-width: 992px) {
+  .home-container {
+    width: calc(100% - 48px);
+  }
+
+  .home-movie-grid,
+  .home-event-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .home-container {
+    width: calc(100% - 24px);
+  }
+
+  .home-banner__slide {
+    height: 220px;
+  }
+
+  .home-section {
+    padding: 25px 0;
+  }
+
+  .home-section__heading--center h2 {
+    gap: 10px;
+    font-size: 23px;
+  }
+
+  .home-movie-grid,
+  .home-event-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+}

@@ -1,0 +1,786 @@
+/* =====================================================
+   CINEMAX NAVBAR
+===================================================== */
+
+$cinema-red: #ed1726;
+$cinema-red-dark: #b90016;
+$cinema-bg: #0c0c10;
+$cinema-surface: #15151b;
+$cinema-surface-hover: rgba(255, 255, 255, 0.07);
+$cinema-text: #ffffff;
+$cinema-muted: #a5a5ad;
+$cinema-border: rgba(255, 255, 255, 0.08);
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin dropdown-surface {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: #19191f;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  animation: cinema-dropdown-in 0.18s ease;
+}
+
+@mixin focus-visible {
+  &:focus-visible {
+    outline: 2px solid $cinema-red;
+    outline-offset: 3px;
+  }
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.cinema-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: rgba(12, 12, 16, 0.96);
+  border-bottom: 1px solid $cinema-border;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  &__container {
+    max-width: 1440px;
+    min-height: 76px;
+    padding: 0 48px;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  /* BRAND */
+
+  &__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    flex-shrink: 0;
+    color: $cinema-text;
+    text-decoration: none;
+
+    &:hover {
+      color: $cinema-text;
+    }
+
+    @include focus-visible;
+  }
+
+  &__brand-icon {
+    @include flex-center;
+
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f51b2b, $cinema-red-dark);
+    color: $cinema-text;
+    box-shadow: 0 5px 18px rgba(229, 9, 20, 0.25);
+  }
+
+  &__brand-name {
+    color: $cinema-text;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+
+    span {
+      color: $cinema-red;
+    }
+  }
+
+  /* DESKTOP NAVIGATION */
+
+  &__links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex: 1;
+  }
+
+  &__link {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 11px 14px;
+    border: 0;
+    border-radius: 9px;
+
+    background: transparent;
+    color: $cinema-muted;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+
+    cursor: pointer;
+    transition:
+      color 0.2s ease,
+      background 0.2s ease;
+
+    &:hover {
+      color: $cinema-text;
+      background: $cinema-surface-hover;
+    }
+
+    &.is-active {
+      color: $cinema-text;
+      background: rgba(229, 9, 20, 0.12);
+
+      &::after {
+        content: "";
+        position: absolute;
+        right: 18px;
+        bottom: -13px;
+        left: 18px;
+        height: 2px;
+        border-radius: 5px;
+        background: $cinema-red;
+      }
+    }
+
+    @include focus-visible;
+  }
+
+  /* MOVIE DROPDOWN */
+
+  &__movie-menu {
+    position: relative;
+    z-index: 1002;
+
+    > button {
+      font-family: inherit;
+
+      svg:last-child {
+        transition: transform 0.2s ease;
+      }
+
+      svg.rotate {
+        transform: rotate(180deg);
+      }
+    }
+  }
+
+  &__movie-dropdown {
+    position: absolute;
+    top: calc(100% + 14px);
+    left: 0;
+    z-index: 1003;
+
+    min-width: 225px;
+    padding: 8px;
+
+    @include dropdown-surface;
+
+    a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      padding: 12px;
+      border-radius: 7px;
+
+      color: #ddd;
+      font-size: 14px;
+      text-decoration: none;
+
+      transition: 0.2s ease;
+
+      &:hover {
+        color: $cinema-text;
+        background: rgba(237, 28, 36, 0.15);
+      }
+
+      @include focus-visible;
+    }
+  }
+
+  /* ACTIONS */
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  &__search,
+  &__mobile-search {
+    @include flex-center;
+
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+
+    color: #d2d2d8;
+    text-decoration: none;
+
+    transition: 0.2s ease;
+
+    &:hover {
+      color: $cinema-text;
+      background: $cinema-surface-hover;
+    }
+
+    @include focus-visible;
+  }
+
+  &__login {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 42px;
+    padding: 0 15px;
+
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+
+    color: $cinema-text;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: 0.2s ease;
+
+    &:hover {
+      color: $cinema-text;
+      border-color: $cinema-red;
+      background: rgba(229, 9, 20, 0.1);
+    }
+
+    @include focus-visible;
+  }
+
+  /* MOBILE ACTIONS */
+
+  &__mobile-actions {
+    display: none;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__menu-button {
+    @include flex-center;
+
+    width: 40px;
+    height: 40px;
+
+    border: 0;
+    border-radius: 10px;
+
+    color: $cinema-text;
+    background: $cinema-surface-hover;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+
+    &:hover {
+      background: rgba(229, 9, 20, 0.18);
+    }
+
+    @include focus-visible;
+  }
+}
+
+/* =====================================================
+   MOVIE STATUS
+===================================================== */
+
+.movie-status-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+
+  &--showing {
+    background: #22c55e;
+  }
+
+  &--upcoming {
+    background: #f59e0b;
+  }
+}
+
+/* =====================================================
+   ACCOUNT DROPDOWN
+===================================================== */
+
+.cinema-account {
+  position: relative;
+
+  &__trigger {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    max-width: 220px;
+    padding: 6px 10px 6px 7px;
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 11px;
+
+    color: $cinema-text;
+    background: rgba(255, 255, 255, 0.04);
+
+    cursor: pointer;
+    transition: 0.2s ease;
+
+    &:hover,
+    &.is-open {
+      border-color: rgba(229, 9, 20, 0.6);
+      background: rgba(229, 9, 20, 0.08);
+    }
+
+    @include focus-visible;
+  }
+
+  &__avatar {
+    @include flex-center;
+
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    color: $cinema-text;
+    background: linear-gradient(135deg, $cinema-red, #a90014);
+
+    &--large {
+      width: 42px;
+      height: 42px;
+    }
+  }
+
+  &__name {
+    max-width: 125px;
+    overflow: hidden;
+
+    font-size: 13px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1001;
+
+    width: 100%;
+    height: 100%;
+
+    border: 0;
+    background: transparent;
+
+    cursor: default;
+  }
+
+  &__dropdown {
+    position: absolute;
+    top: calc(100% + 13px);
+    right: 0;
+    z-index: 1002;
+
+    width: 265px;
+    padding: 10px;
+
+    @include dropdown-surface;
+  }
+
+  &__info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 10px 9px 14px;
+    color: $cinema-text;
+
+    strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    small {
+      display: block;
+      margin-top: 3px;
+      color: #a0a0aa;
+      font-size: 11px;
+    }
+  }
+
+  &__divider {
+    height: 1px;
+    margin: 6px 0;
+    background: $cinema-border;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    width: 100%;
+    min-height: 42px;
+    padding: 0 10px;
+
+    border: 0;
+    border-radius: 8px;
+
+    color: #d4d4dc;
+    background: transparent;
+
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    text-decoration: none;
+
+    cursor: pointer;
+    transition: 0.18s ease;
+
+    &:hover {
+      color: $cinema-text;
+      background: $cinema-surface-hover;
+    }
+
+    &--admin,
+    &--logout {
+      color: #ff6670;
+
+      &:hover {
+        color: $cinema-text;
+        background: rgba(229, 9, 20, 0.14);
+      }
+    }
+
+    @include focus-visible;
+  }
+}
+
+/* =====================================================
+   MOBILE EXPANDED MENU
+===================================================== */
+
+.cinema-mobile-menu {
+  display: none;
+  position: relative;
+  z-index: 1000;
+
+  padding: 12px 20px 20px;
+  border-top: 1px solid $cinema-border;
+
+  background: #111116;
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    > a,
+    > button,
+    > .cinema-mobile-menu__movie > button {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+
+      width: 100%;
+      min-height: 44px;
+      padding: 0 12px;
+
+      border: 0;
+      border-radius: 9px;
+
+      color: #ddd;
+      background: transparent;
+
+      font-family: inherit;
+      font-size: 14px;
+      text-align: left;
+      text-decoration: none;
+
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    > a:hover,
+    > button:hover,
+    > .cinema-mobile-menu__movie > button:hover {
+      color: $cinema-text;
+      background: $cinema-surface-hover;
+    }
+
+    > button {
+      color: #ff6670;
+    }
+  }
+
+  &__user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 10px 12px 16px;
+    margin-bottom: 5px;
+
+    border-bottom: 1px solid $cinema-border;
+    color: $cinema-text;
+
+    strong,
+    small {
+      display: block;
+    }
+
+    strong {
+      font-size: 14px;
+    }
+
+    small {
+      margin-top: 3px;
+      color: #999;
+      font-size: 11px;
+    }
+  }
+
+  /* MOBILE MOVIE SUBMENU */
+
+  &__movie {
+    > button {
+      svg:last-child {
+        margin-left: auto;
+        transition: transform 0.2s ease;
+      }
+
+      svg.rotate {
+        transform: rotate(180deg);
+      }
+
+      @include focus-visible;
+    }
+  }
+
+  &__movie-submenu {
+    display: flex;
+    flex-direction: column;
+    padding: 0 0 8px 42px;
+
+    a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      padding: 11px 12px;
+
+      color: #ccc;
+      font-size: 14px;
+      text-decoration: none;
+
+      transition: 0.2s ease;
+
+      &:hover {
+        color: $cinema-red;
+      }
+
+      @include focus-visible;
+    }
+  }
+}
+
+/* =====================================================
+   MOBILE BOTTOM NAVIGATION
+===================================================== */
+
+.cinema-bottom-nav {
+  display: none;
+}
+
+/* =====================================================
+   ANIMATIONS
+===================================================== */
+
+@keyframes cinema-dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 1100px) {
+  .cinema-navbar {
+    &__container {
+      padding: 0 25px;
+      gap: 15px;
+    }
+
+    &__link {
+      padding: 10px 9px;
+      font-size: 13px;
+    }
+
+    &__actions {
+      gap: 7px;
+    }
+  }
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 767px) {
+  .cinema-navbar {
+    &__container {
+      min-height: 64px;
+      padding: 0 18px;
+    }
+
+    &__brand-icon {
+      width: 37px;
+      height: 37px;
+    }
+
+    &__brand-name {
+      font-size: 21px;
+    }
+
+    &__links,
+    &__actions {
+      display: none;
+    }
+
+    &__mobile-actions {
+      display: flex;
+    }
+  }
+
+  .cinema-mobile-menu {
+    display: block;
+  }
+
+  /* BOTTOM NAVIGATION */
+
+  .cinema-bottom-nav {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1100;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+    min-height: 66px;
+    padding: 7px 5px calc(7px + env(safe-area-inset-bottom));
+
+    border-top: 1px solid $cinema-border;
+
+    background: rgba(17, 17, 22, 0.97);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    a {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+
+      min-width: 0;
+      min-height: 50px;
+
+      color: #92929c;
+      font-size: 10px;
+      font-weight: 500;
+      text-decoration: none;
+
+      transition: 0.2s ease;
+
+      svg {
+        transition: transform 0.2s ease;
+      }
+
+      &.is-active {
+        color: #ff3543;
+
+        svg {
+          transform: translateY(-2px);
+        }
+      }
+
+      @include focus-visible;
+    }
+  }
+
+  /* Tránh nội dung cuối trang bị bottom nav che */
+
+  body {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+}
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 380px) {
+  .cinema-navbar {
+    &__container {
+      padding: 0 12px;
+    }
+
+    &__brand {
+      gap: 8px;
+    }
+
+    &__brand-name {
+      font-size: 19px;
+    }
+  }
+
+  .cinema-bottom-nav {
+    a {
+      font-size: 9px;
+    }
+  }
+}
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .cinema-navbar *,
+  .cinema-account *,
+  .cinema-mobile-menu *,
+  .cinema-bottom-nav * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

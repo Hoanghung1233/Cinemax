@@ -1,0 +1,280 @@
+.home-banner {
+  width: calc(100% - 48px);
+  max-width: 1200px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #080808;
+  margin: 24px auto 0;
+  border-radius: 10px;
+
+  &__slide {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    aspect-ratio: 1312 / 615;
+    height: auto;
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-color: #080808;
+    animation: bannerFade 0.7s ease;
+    overflow: hidden;
+  }
+
+  // Link phủ toàn bộ banner
+  &__click-area {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    cursor: pointer;
+  }
+
+  // Lớp phủ không chặn thao tác
+  &__overlay {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    pointer-events: none;
+
+    background:
+      linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.92) 0%,
+        rgba(0, 0, 0, 0.65) 35%,
+        rgba(0, 0, 0, 0.12) 75%,
+        rgba(0, 0, 0, 0.15) 100%
+      ),
+      linear-gradient(0deg, rgba(0, 0, 0, 0.5), transparent 45%);
+  }
+
+  // Nội dung banner
+  &__content {
+    position: absolute;
+    z-index: 3;
+    left: 8%;
+    top: 50%;
+    transform: translateY(-50%);
+    max-width: 520px;
+    color: #fff;
+    pointer-events: none;
+  }
+
+  &__eyebrow {
+    color: #ed1c24;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 3px;
+  }
+
+  h1 {
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 900;
+    line-height: 1.15;
+    margin: 14px 0;
+    text-transform: uppercase;
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 16px 0 24px;
+
+    span {
+      padding: 6px 11px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 4px;
+      font-size: 12px;
+    }
+  }
+
+  // Nút xem chi tiết
+  &__button {
+    position: relative;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 22px;
+    background: #ed1c24;
+    border-radius: 5px;
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.25s;
+    pointer-events: auto;
+    cursor: pointer;
+
+    &:hover {
+      background: #c81019;
+      color: white;
+      transform: translateY(-2px);
+    }
+  }
+
+  // Nút chuyển banner
+  &__arrow {
+    position: absolute;
+    z-index: 5;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.4);
+    color: white;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: 0.25s;
+
+    &:hover {
+      background: #ed1c24;
+      border-color: #ed1c24;
+    }
+
+    &--left {
+      left: 18px;
+    }
+
+    &--right {
+      right: 18px;
+    }
+  }
+
+  // Dấu chấm chuyển banner
+  &__dots {
+    position: absolute;
+    z-index: 5;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 9px;
+    pointer-events: auto;
+  }
+
+  &__dot {
+    position: relative;
+    z-index: 6;
+    width: 8px;
+    height: 8px;
+    border: none;
+    border-radius: 20px;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    pointer-events: auto;
+    transition: 0.3s;
+
+    &.active {
+      width: 26px;
+      background: #ed1c24;
+    }
+  }
+}
+
+@keyframes bannerFade {
+  from {
+    opacity: 0.5;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+// Tablet
+@media (max-width: 768px) {
+  .home-banner {
+    width: calc(100% - 24px);
+    margin-top: 16px;
+    border-radius: 6px;
+
+    &__slide {
+      aspect-ratio: 1312 / 615;
+    }
+
+    &__content {
+      left: 8%;
+      right: 8%;
+      max-width: 520px;
+    }
+
+    h1 {
+      font-size: clamp(22px, 4vw, 34px);
+    }
+
+    &__arrow {
+      width: 34px;
+      height: 34px;
+
+      &--left {
+        left: 8px;
+      }
+
+      &--right {
+        right: 8px;
+      }
+    }
+
+    &__dots {
+      bottom: 12px;
+    }
+  }
+}
+
+// Điện thoại
+@media (max-width: 480px) {
+  .home-banner {
+    width: calc(100% - 20px);
+    margin-top: 12px;
+
+    &__slide {
+      aspect-ratio: 1.6 / 1;
+    }
+
+    &__content {
+      left: 10%;
+      right: 10%;
+    }
+
+    h1 {
+      font-size: 23px;
+      margin: 10px 0;
+    }
+
+    &__eyebrow {
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    &__meta {
+      gap: 6px;
+      margin: 10px 0 14px;
+
+      span {
+        font-size: 10px;
+        padding: 4px 8px;
+      }
+    }
+
+    &__button {
+      padding: 8px 14px;
+      font-size: 12px;
+    }
+
+    &__arrow {
+      width: 30px;
+      height: 30px;
+    }
+
+    &__dots {
+      bottom: 8px;
+    }
+  }
+}
