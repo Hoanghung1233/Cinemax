@@ -1,9 +1,9 @@
-import { Ticket } from "@/types";
+import { Tickets } from "@/types";
 
 const baseUrl = process.env.NEXT_PUBLIC_API_URL;
 
 export class TicketRepository {
-  static async getTickets(): Promise<Ticket[]> {
+  static async getTickets(): Promise<Tickets[]> {
     const response = await fetch(`${baseUrl}/api/Ticket`, {
       headers: { "Content-Type": "application/json" },
       cache: "no-store",
@@ -12,7 +12,7 @@ export class TicketRepository {
     return response.json();
   }
 
-  static async getById(id: number): Promise<Ticket> {
+  static async getById(id: number): Promise<Tickets> {
     const response = await fetch(`${baseUrl}/api/Ticket/${id}`, {
       headers: { "Content-Type": "application/json" },
       cache: "no-store",
@@ -21,7 +21,7 @@ export class TicketRepository {
     return response.json();
   }
 
-  static async getByOrder(orderId: number): Promise<Ticket[]> {
+  static async getByOrder(orderId: number): Promise<Tickets[]> {
     const response = await fetch(`${baseUrl}/api/Ticket/Order/${orderId}`, {
       headers: { "Content-Type": "application/json" },
       cache: "no-store",
@@ -30,7 +30,7 @@ export class TicketRepository {
     return response.json();
   }
 
-  static async getByQRCode(qrCode: string): Promise<Ticket> {
+  static async getByQRCode(qrCode: string): Promise<Tickets> {
     const response = await fetch(
       `${baseUrl}/api/Ticket/QRCode/${encodeURIComponent(qrCode)}`,
       { headers: { "Content-Type": "application/json" }, cache: "no-store" },
