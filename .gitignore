@@ -10,3 +10,15 @@
 .env.*
 !.env.example
 appsettings.Development.json
+# Build outputs
+**/bin/
+**/obj/
+cinema_backend/publish/
+
+# Database backups
+*.bak
+
+# Environment secrets
+.env
+.env.*
+!.env.example

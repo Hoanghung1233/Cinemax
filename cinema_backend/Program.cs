@@ -7,8 +7,13 @@ using Microsoft.IdentityModel.Tokens;
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddScoped<SiteProvider>();
 builder.Services.AddScoped<EmailService>();
-builder.Services.AddSingleton<RoomLightMqttService>();
-builder.Services.AddHostedService(sp => sp.GetRequiredService<RoomLightMqttService>());
+var mqttEnabled = builder.Configuration.GetValue<bool>("Mqtt:Enabled", true);
+
+if (mqttEnabled)
+{
+    builder.Services.AddSingleton<RoomLightMqttService>();
+    builder.Services.AddHostedService(sp => sp.GetRequiredService<RoomLightMqttService>());
+}
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddControllers();
@@ -16,17 +21,35 @@ var jwtKey = builder.Configuration["Jwt:SecretKey"] ?? throw new InvalidOperatio
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options =>
 {
     options.TokenValidationParameters = new TokenValidationParameters
-    { ValidateIssuer=true, ValidateAudience=true, ValidateLifetime=true, ValidateIssuerSigningKey=true,
-      ValidIssuer=builder.Configuration["Jwt:Issuer"], ValidAudience=builder.Configuration["Jwt:Audience"],
-      IssuerSigningKey=new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey)),
-      ClockSkew=TimeSpan.FromSeconds(30) };
+    {
+        ValidateIssuer = true,
+        ValidateAudience = true,
+        ValidateLifetime = true,
+        ValidateIssuerSigningKey = true,
+        ValidIssuer = builder.Configuration["Jwt:Issuer"],
+        ValidAudience = builder.Configuration["Jwt:Audience"],
+        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey)),
+        ClockSkew = TimeSpan.FromSeconds(30)
+    };
 });
 builder.Services.AddAuthorization();
-builder.Services.AddCors(options => options.AddPolicy("CINEMAX", policy => policy
-    .WithOrigins("http://localhost:3000", "http://localhost:3001")
-    .AllowAnyHeader().AllowAnyMethod()));
-var app=builder.Build();
-if(app.Environment.IsDevelopment()){app.UseSwagger();app.UseSwaggerUI();}
+var allowedOrigins = builder.Configuration
+    .GetSection("Cors:AllowedOrigins")
+    .Get<string[]>() ?? new[]
+    {
+        "http://localhost:3000",
+        "http://localhost:3001"
+    };
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("CINEMAX", policy =>
+        policy.WithOrigins(allowedOrigins)
+              .AllowAnyHeader()
+              .AllowAnyMethod());
+});
+var app = builder.Build();
+if (app.Environment.IsDevelopment()) { app.UseSwagger(); app.UseSwaggerUI(); }
 app.UseCors("CINEMAX");
 app.UseStaticFiles();
 app.UseAuthentication();
